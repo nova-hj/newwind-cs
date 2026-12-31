@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>newwind_cs · 새바람 커밍순 — 서울 감성 선물·리빙 큐레이션</title>
-<meta name="description" content="새바람 커밍순(newwind_cs) — 서울에서 고른 감성 선물·리빙 아이템 8가지. 집들이, 생일, 감사 선물을 위한 작은 선물 선반.">
+<meta name="description" content="새바람 커밍순(newwind_cs) — 서울에서 고른 감성 선물·리빙 아이템 7가지, 모두 5만 원 언더. 집들이, 생일, 감사 선물을 위한 작은 선물 선반.">
 <meta name="theme-color" content="#FAF9F6">
 <style>
 /* ==========================================================================
@@ -61,6 +61,12 @@ ul,ol{list-style:none}
 .hero-sub strong{color:var(--ink); font-weight:600}
 .hero-pill{display:inline-flex; align-items:center; gap:7px; margin-top:15px; padding:7px 11px; border-radius:999px; background:var(--apricot-soft); border:1px solid rgba(247,174,110,.65); font:600 11px/1.3 var(--sans); color:var(--ink)}
 .hero-pill i{width:6px; height:6px; border-radius:50%; background:var(--matcha); flex:none}
+.series{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.series-item{display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; border:1px solid var(--line-strong); font:700 11px/1 var(--sans); letter-spacing:-.01em; color:var(--ink); white-space:nowrap}
+.series-item small{font:600 9.5px/1 var(--sans); letter-spacing:.02em; color:var(--faint)}
+.series-item.is-on{background:var(--ink); border-color:var(--ink); color:var(--cream)}
+.series-item.is-on small{color:rgba(250,249,246,.66)}
+.series-item.is-soon{border-style:dashed; color:var(--muted)}
 .stats{display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px; border-top:1px solid var(--line); padding-top:14px}
 .stats div{padding:0 12px; border-left:1px solid var(--line)}
 .stats div:first-child{padding-left:0; border-left:0}
@@ -156,27 +162,32 @@ ul,ol{list-style:none}
 
   <header class="top">
     <a class="wordmark" href="#top" aria-label="newwind_cs — 새바람 커밍순, 맨 위로">newwind_cs<span class="dot">.</span></a>
-    <span class="top-tag"><i aria-hidden="true"></i>선물·리빙</span>
+    <span class="top-tag"><i aria-hidden="true"></i>5만 원 언더</span>
   </header>
 
   <main id="top">
 
     <section class="hero" aria-labelledby="heroTitle">
-      <p class="eyebrow">새바람 커밍순 · Seoul gift edit</p>
+      <p class="eyebrow">새바람 커밍순 · 5만 원 언더 시리즈</p>
       <h1 id="heroTitle">작은 선물,<br><em>오래 남는 취향.</em></h1>
-      <p class="hero-sub"><strong>새바람 커밍순</strong>(@newwind_cs)이 서울에서 고른 감성 선물·리빙 아이템 여덟 가지. 집들이, 생일, 그냥 고마운 사람에게 — 오늘 건네기 좋은 것들만 모았어요.</p>
-      <p class="hero-pill"><i aria-hidden="true"></i>여덟 개 모두 쿠팡 파트너스 링크로 연결돼 있어요</p>
+      <p class="hero-sub"><strong>새바람 커밍순</strong>(@newwind_cs)이 서울에서 고른 감성 선물·리빙 아이템 일곱 가지, 모두 <strong>5만 원 언더</strong>. 집들이, 생일, 그냥 고마운 사람에게 — 오늘 건네기 좋은 것들만 모았어요.</p>
+      <p class="hero-pill"><i aria-hidden="true"></i>일곱 개 모두 쿠팡 파트너스 링크로 연결돼 있어요</p>
+      <div class="series" aria-label="시리즈 라인업">
+        <span class="series-item is-on">5만 원 언더<small>지금 7개</small></span>
+        <span class="series-item is-soon">10만 원 언더<small>곧 공개</small></span>
+        <span class="series-item is-soon">비싼 애들<small>곧 공개</small></span>
+      </div>
       <dl class="stats">
-        <div><dt>Picks</dt><dd>선물 8<small>가지</small></dd></div>
+        <div><dt>Picks</dt><dd>선물 7<small>가지</small></dd></div>
         <div><dt>Shelf</dt><dd>4<small>가지 취향</small></dd></div>
-        <div><dt>Price</dt><dd>2~6<small>만 원대</small></dd></div>
+        <div><dt>Price</dt><dd>1~3<small>만 원대</small></dd></div>
       </dl>
     </section>
 
     <nav class="filterbar" aria-label="선물 카테고리 필터">
       <div class="chips" role="group" aria-label="카테고리">
-        <button class="chip" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체<span class="n">8</span></button>
-        <button class="chip" type="button" data-filter="house" data-label="집들이" aria-pressed="false">집들이<span class="n">2</span></button>
+        <button class="chip" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체<span class="n">7</span></button>
+        <button class="chip" type="button" data-filter="house" data-label="집들이" aria-pressed="false">집들이<span class="n">1</span></button>
         <button class="chip" type="button" data-filter="scent" data-label="향·바디" aria-pressed="false">향·바디<span class="n">2</span></button>
         <button class="chip" type="button" data-filter="table" data-label="테이블웨어" aria-pressed="false">테이블웨어<span class="n">2</span></button>
         <button class="chip" type="button" data-filter="desk" data-label="데스크" aria-pressed="false">데스크<span class="n">2</span></button>
@@ -184,8 +195,8 @@ ul,ol{list-style:none}
     </nav>
 
     <section class="shelf" aria-labelledby="shelfTitle">
-      <h2 id="shelfTitle" hidden>선물 8선</h2>
-      <p class="shelf-status"><span id="filterStatus" role="status" aria-live="polite">여덟 가지 선물, 모두 8개</span><span>2026.12.30~31 가격</span></p>
+      <h2 id="shelfTitle" hidden>5만 원 언더 선물 7선</h2>
+      <p class="shelf-status"><span id="filterStatus" role="status" aria-live="polite">5만 원 언더 선물, 모두 7개</span><span>2026.12.30~31 가격</span></p>
 
       <div class="cards" id="cardList">
 
@@ -257,23 +268,6 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 05 -->
-        <article class="card" id="p05" data-cat="house">
-          <div class="card-top">
-            <span class="num">05</span>
-            <span class="tag tag-house">집들이</span>
-          </div>
-          <p class="brand"><span class="ko">달소금</span> · 여주 도자기</p>
-          <h3 class="title">국산 도자기 주전자 + 찻잔 다기 세트<span class="opt">코랄 · 주전자 + 찻잔 3p + 받침 3p</span></h3>
-          <p class="copy">경기도 여주에서 손으로 빚는 도자기 다기 세트. 주전자와 찻잔 세 개, 받침까지 한 벌이라 신혼집 선반 위에 두기 좋아요. 차를 좋아하는 부부의 집들이·결혼 선물로.</p>
-          <div class="meta">
-            <span class="price">56,100원</span>
-            <span class="pnote warn">45,700~59,700원 사이 · 변동 큼</span>
-          </div>
-          <a class="cta" href="https://link.coupang.com/a/jVihmGGi4q" target="_blank" rel="noopener noreferrer" aria-label="달소금 국산 도자기 주전자 + 찻잔 다기 세트 코랄 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
-          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
-        </article>
-
         <!-- 06 -->
         <article class="card" id="p06" data-cat="scent">
           <div class="card-top">
@@ -326,14 +320,14 @@ ul,ol{list-style:none}
         </article>
 
       </div>
-      <p class="empty" id="emptyNote">이 카테고리에는 아직 선물이 없어요. ‘전체’를 눌러 여덟 가지를 모두 봐주세요.</p>
+      <p class="empty" id="emptyNote">이 카테고리에는 아직 선물이 없어요. ‘전체’를 눌러 일곱 가지를 모두 봐주세요.</p>
     </section>
 
     <section class="guide" aria-labelledby="guideTitle">
       <p class="eyebrow">고르기 막힐 때</p>
       <h2 id="guideTitle">상황별로 한 줄.</h2>
       <dl>
-        <div><dt>집들이</dt><dd>닥스 세면 타월 4장 세트(22,000원) · 달소금 도자기 다기 세트(56,100원)</dd></div>
+        <div><dt>집들이</dt><dd>닥스 세면 타월 4장 세트(22,000원)</dd></div>
         <div><dt>생일·감사</dt><dd>해피프레 뭉툭 머그컵(24,800원) · 딥퍼랑스 듀오 세트(28,000원)</dd></div>
         <div><dt>책상·신혼집</dt><dd>오아 아이브릭 스피커(22,900원) · 빌레로이앤보흐 고블렛 2p(약 2.7만 원)</dd></div>
       </dl>
@@ -351,7 +345,7 @@ ul,ol{list-style:none}
 
   <footer class="foot">
     <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p class="foot-note">Instagram · Threads <strong>@newwind_cs</strong><br>여덟 가지 모두 쿠팡 파트너스 링크로 연결돼 있어요. 버튼을 누르면 해당 상품 페이지로 바로 이어집니다.</p>
+    <p class="foot-note">Instagram · Threads <strong>@newwind_cs</strong><br>5만 원 언더 일곱 가지 모두 쿠팡 파트너스 링크로 연결돼 있어요. 버튼을 누르면 해당 상품 페이지로 바로 이어집니다.</p>
     <p class="foot-brand"><strong>newwind_cs</strong> · 새바람 커밍순<br>서울 감성 선물·리빙 큐레이션</p>
     <p class="foot-copy">© 2026 newwind_cs (새바람 커밍순). 가격은 2026.12.30~31 기준이며 실제 쿠팡 가격·재고는 달라질 수 있어요.</p>
   </footer>
@@ -377,7 +371,7 @@ ul,ol{list-style:none}
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (filter === 'all') {
-      status.textContent = '여덟 가지 선물, 모두 ' + shown + '개';
+      status.textContent = '5만 원 언더 선물, 모두 ' + shown + '개';
     } else {
       status.textContent = '‘' + label + '’ 선물 ' + shown + '개 보기';
     }
