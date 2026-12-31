@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>newwind_cs · 새바람 커밍순 — 서울 감성 선물·리빙 큐레이션</title>
-<meta name="description" content="새바람 커밍순(newwind_cs) — 서울에서 고른 감성 선물·리빙 아이템 7가지, 모두 5만 원 언더. 집들이, 생일, 감사 선물을 위한 작은 선물 선반.">
+<title>newwind_cs · 새바람 커밍순 — 서울 감성 선물·리빙 큐레이션 20선</title>
+<meta name="description" content="새바람 커밍순(newwind_cs) — 서울에서 고른 감성 선물·리빙 아이템 스무 가지. 5만 원 언더 7 · 10만 원 언더 7 · 비싼 애들 6. 집들이, 생일, 감사 선물을 위한 작은 선물 선반.">
 <meta name="theme-color" content="#FAF9F6">
 <style>
 /* ==========================================================================
@@ -62,11 +62,11 @@ ul,ol{list-style:none}
 .hero-pill{display:inline-flex; align-items:center; gap:7px; margin-top:15px; padding:7px 11px; border-radius:999px; background:var(--apricot-soft); border:1px solid rgba(247,174,110,.65); font:600 11px/1.3 var(--sans); color:var(--ink)}
 .hero-pill i{width:6px; height:6px; border-radius:50%; background:var(--matcha); flex:none}
 .series{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
-.series-item{display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; border:1px solid var(--line-strong); font:700 11px/1 var(--sans); letter-spacing:-.01em; color:var(--ink); white-space:nowrap}
+.series-item{display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--cream); font:700 11.5px/1 var(--sans); letter-spacing:-.01em; color:var(--ink); white-space:nowrap; transition:background .16s, color .16s, border-color .16s}
 .series-item small{font:600 9.5px/1 var(--sans); letter-spacing:.02em; color:var(--faint)}
-.series-item.is-on{background:var(--ink); border-color:var(--ink); color:var(--cream)}
-.series-item.is-on small{color:rgba(250,249,246,.66)}
-.series-item.is-soon{border-style:dashed; color:var(--muted)}
+.series-item:hover{border-color:var(--ink)}
+.series-item[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--cream)}
+.series-item[aria-pressed="true"] small{color:rgba(250,249,246,.66)}
 .stats{display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px; border-top:1px solid var(--line); padding-top:14px}
 .stats div{padding:0 12px; border-left:1px solid var(--line)}
 .stats div:first-child{padding-left:0; border-left:0}
@@ -76,19 +76,24 @@ ul,ol{list-style:none}
 
 /* ---------- filter bar ---------- */
 .filterbar{position:sticky; top:56px; z-index:50; background:rgba(250,249,246,.95); backdrop-filter:saturate(1.1) blur(10px); -webkit-backdrop-filter:saturate(1.1) blur(10px); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line)}
-.chips{display:flex; gap:7px; padding:10px 14px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
+.chips{display:flex; gap:6px; padding:10px 12px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none; display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px; border-radius:999px; border:1px solid var(--line-strong); background:var(--cream); font:600 12.5px/1 var(--sans); letter-spacing:-.01em; white-space:nowrap; transition:background .16s, color .16s, border-color .16s}
+.chip{flex:none; display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 11px; border-radius:999px; border:1px solid var(--line-strong); background:var(--cream); font:600 12px/1 var(--sans); letter-spacing:-.01em; white-space:nowrap; transition:background .16s, color .16s, border-color .16s}
 .chip .n{font-size:10.5px; font-weight:700; color:var(--faint); letter-spacing:0}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink); color:var(--cream); border-color:var(--ink)}
 .chip[aria-pressed="true"] .n{color:rgba(250,249,246,.66)}
 
 /* ---------- shelf ---------- */
-.shelf{padding:0 16px 8px}
+.shelf{padding:0 16px 8px; scroll-margin-top:118px}
 .shelf-status{padding:13px 4px 11px; font:600 11px/1.4 var(--sans); letter-spacing:.01em; color:var(--muted); display:flex; justify-content:space-between; gap:10px}
 .shelf-status span:last-child{color:var(--faint); font-weight:500}
 .cards{display:grid; gap:14px}
+.group-head{grid-column:1 / -1; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:6px 2px 0; padding-bottom:9px; border-bottom:1px solid var(--line)}
+.group-head .k{display:block; font:700 9.5px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--matcha)}
+.group-head h3{margin-top:6px; font:400 25px/1.05 var(--serif); letter-spacing:-.01em}
+.group-head .m{padding-bottom:2px; font:600 10.5px/1.4 var(--sans); color:var(--muted); text-align:right; white-space:nowrap}
+.pricenote{margin:0 4px 4px; padding:9px 12px; border-radius:12px; background:var(--apricot-soft); border:1px solid rgba(247,174,110,.55); font:600 11px/1.5 var(--sans); color:var(--ink); word-break:keep-all}
 
 /* ---------- card ---------- */
 .card{position:relative; background:var(--cream); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; overflow:hidden; transition:border-color .18s, box-shadow .18s}
@@ -101,6 +106,8 @@ ul,ol{list-style:none}
 .tag-scent{background:var(--matcha); color:var(--cream)}
 .tag-table{background:var(--ink); color:var(--cream)}
 .tag-desk{border:1px solid var(--ink); color:var(--ink); background:transparent}
+.tag-kitchen{border:1px solid var(--matcha); color:var(--matcha); background:transparent}
+.tag-deco{background:var(--apricot-soft); border:1px solid rgba(247,174,110,.65); color:var(--ink)}
 .brand{margin-top:12px; font:700 10.5px/1.2 var(--sans); letter-spacing:.11em; color:var(--matcha); text-transform:uppercase}
 .brand .ko{letter-spacing:.02em; font-size:11.5px}
 .title{margin-top:5px; font:700 17px/1.34 var(--sans); letter-spacing:-.025em; word-break:keep-all; text-wrap:balance}
@@ -162,46 +169,54 @@ ul,ol{list-style:none}
 
   <header class="top">
     <a class="wordmark" href="#top" aria-label="newwind_cs — 새바람 커밍순, 맨 위로">newwind_cs<span class="dot">.</span></a>
-    <span class="top-tag"><i aria-hidden="true"></i>5만 원 언더</span>
+    <span class="top-tag"><i aria-hidden="true"></i>선물 20선</span>
   </header>
 
   <main id="top">
 
     <section class="hero" aria-labelledby="heroTitle">
-      <p class="eyebrow">새바람 커밍순 · 5만 원 언더 시리즈</p>
-      <h1 id="heroTitle">작은 선물,<br><em>오래 남는 취향.</em></h1>
-      <p class="hero-sub"><strong>새바람 커밍순</strong>(@newwind_cs)이 서울에서 고른 감성 선물·리빙 아이템 일곱 가지, 모두 <strong>5만 원 언더</strong>. 집들이, 생일, 그냥 고마운 사람에게 — 오늘 건네기 좋은 것들만 모았어요.</p>
-      <p class="hero-pill"><i aria-hidden="true"></i>일곱 개 모두 쿠팡 파트너스 링크로 연결돼 있어요</p>
-      <div class="series" aria-label="시리즈 라인업">
-        <span class="series-item is-on">5만 원 언더<small>지금 7개</small></span>
-        <span class="series-item is-soon">10만 원 언더<small>곧 공개</small></span>
-        <span class="series-item is-soon">비싼 애들<small>곧 공개</small></span>
+      <p class="eyebrow">새바람 커밍순 · 선물 3시리즈</p>
+      <h1 id="heroTitle">좋은 선물,<br><em>오래 남는 취향.</em></h1>
+      <p class="hero-sub"><strong>새바람 커밍순</strong>(@newwind_cs)이 서울에서 고른 감성 선물·리빙 아이템 스무 가지. <strong>5만 원 언더</strong>부터 <strong>비싼 애들</strong>까지 — 예산과 마음에 맞게 골라 건네기 좋은 것들만 모았어요.</p>
+      <p class="hero-pill"><i aria-hidden="true"></i>스무 개 모두 쿠팡 파트너스 링크로 연결돼 있어요</p>
+      <div class="series" role="group" aria-label="시리즈 바로 고르기">
+        <button class="series-item" type="button" data-series-filter="under5" data-scroll aria-pressed="false">5만 원 언더<small>7개</small></button>
+        <button class="series-item" type="button" data-series-filter="under10" data-scroll aria-pressed="false">10만 원 언더<small>7개</small></button>
+        <button class="series-item" type="button" data-series-filter="pricey" data-scroll aria-pressed="false">비싼 애들<small>6개</small></button>
       </div>
       <dl class="stats">
-        <div><dt>Picks</dt><dd>선물 7<small>가지</small></dd></div>
-        <div><dt>Shelf</dt><dd>4<small>가지 취향</small></dd></div>
-        <div><dt>Price</dt><dd>1~3<small>만 원대</small></dd></div>
+        <div><dt>Picks</dt><dd>선물 20<small>가지</small></dd></div>
+        <div><dt>Series</dt><dd>3<small>가지 시리즈</small></dd></div>
+        <div><dt>Price</dt><dd>2~30<small>만 원대</small></dd></div>
       </dl>
     </section>
 
-    <nav class="filterbar" aria-label="선물 카테고리 필터">
-      <div class="chips" role="group" aria-label="카테고리">
-        <button class="chip" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체<span class="n">7</span></button>
-        <button class="chip" type="button" data-filter="house" data-label="집들이" aria-pressed="false">집들이<span class="n">1</span></button>
-        <button class="chip" type="button" data-filter="scent" data-label="향·바디" aria-pressed="false">향·바디<span class="n">2</span></button>
-        <button class="chip" type="button" data-filter="table" data-label="테이블웨어" aria-pressed="false">테이블웨어<span class="n">2</span></button>
-        <button class="chip" type="button" data-filter="desk" data-label="데스크" aria-pressed="false">데스크<span class="n">2</span></button>
+    <nav class="filterbar" aria-label="시리즈 필터">
+      <div class="chips" role="group" aria-label="시리즈">
+        <button class="chip" type="button" data-series-filter="all" aria-pressed="true">전체<span class="n">20</span></button>
+        <button class="chip" type="button" data-series-filter="under5" aria-pressed="false">5만 원 언더<span class="n">7</span></button>
+        <button class="chip" type="button" data-series-filter="under10" aria-pressed="false">10만 원 언더<span class="n">7</span></button>
+        <button class="chip" type="button" data-series-filter="pricey" aria-pressed="false">비싼 애들<span class="n">6</span></button>
       </div>
     </nav>
 
-    <section class="shelf" aria-labelledby="shelfTitle">
-      <h2 id="shelfTitle" hidden>5만 원 언더 선물 7선</h2>
-      <p class="shelf-status"><span id="filterStatus" role="status" aria-live="polite">5만 원 언더 선물, 모두 7개</span><span>2026.12.30~31 가격</span></p>
+    <section class="shelf" id="shelf" aria-labelledby="shelfTitle">
+      <h2 id="shelfTitle" hidden>새바람 커밍순 선물 20선</h2>
+      <p class="shelf-status"><span id="filterStatus" role="status" aria-live="polite">스무 가지 선물, 모두 20개</span><span>2026.12.30~31 기준</span></p>
+      <p class="pricenote">가격은 시점에 따라 변동될 수 있어요. 아래 금액은 2026.12.30~31 추적값 기준이에요.</p>
 
       <div class="cards" id="cardList">
 
-        <!-- 01 -->
-        <article class="card" id="p01" data-cat="table">
+        <div class="group-head" data-series="under5">
+          <div>
+            <span class="k">Series 01</span>
+            <h3>5만 원 언더</h3>
+          </div>
+          <span class="m">7개 · 19,900~39,730원</span>
+        </div>
+
+        <!-- 01 · #01 -->
+        <article class="card" id="p01" data-series="under5" data-sku="#01">
           <div class="card-top">
             <span class="num">01</span>
             <span class="tag tag-table">테이블웨어</span>
@@ -217,8 +232,8 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 02 -->
-        <article class="card" id="p02" data-cat="house">
+        <!-- 02 · #02 -->
+        <article class="card" id="p02" data-series="under5" data-sku="#02">
           <div class="card-top">
             <span class="num">02</span>
             <span class="tag tag-house">집들이</span>
@@ -234,8 +249,8 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 03 -->
-        <article class="card" id="p03" data-cat="scent">
+        <!-- 03 · #03 -->
+        <article class="card" id="p03" data-series="under5" data-sku="#03">
           <div class="card-top">
             <span class="num">03</span>
             <span class="tag tag-scent">향·바디</span>
@@ -251,8 +266,8 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 04 -->
-        <article class="card" id="p04" data-cat="desk">
+        <!-- 04 · #04 -->
+        <article class="card" id="p04" data-series="under5" data-sku="#04">
           <div class="card-top">
             <span class="num">04</span>
             <span class="tag tag-desk">데스크</span>
@@ -268,10 +283,10 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 06 -->
-        <article class="card" id="p06" data-cat="scent">
+        <!-- 05 · #06 -->
+        <article class="card" id="p05" data-series="under5" data-sku="#06">
           <div class="card-top">
-            <span class="num">06</span>
+            <span class="num">05</span>
             <span class="tag tag-scent">향·바디</span>
           </div>
           <p class="brand"><span class="ko">우드윅</span> · WOODWICK</p>
@@ -285,10 +300,10 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 07 -->
-        <article class="card" id="p07" data-cat="table">
+        <!-- 06 · #07 -->
+        <article class="card" id="p06" data-series="under5" data-sku="#07">
           <div class="card-top">
-            <span class="num">07</span>
+            <span class="num">06</span>
             <span class="tag tag-table">테이블웨어</span>
           </div>
           <p class="brand"><span class="ko">빌레로이앤보흐</span> · VILLEROY &amp; BOCH</p>
@@ -302,10 +317,10 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
-        <!-- 08 -->
-        <article class="card" id="p08" data-cat="desk">
+        <!-- 07 · #08 -->
+        <article class="card" id="p07" data-series="under5" data-sku="#08">
           <div class="card-top">
-            <span class="num">08</span>
+            <span class="num">07</span>
             <span class="tag tag-desk">데스크</span>
           </div>
           <p class="brand"><span class="ko">레토</span> · LETO</p>
@@ -319,17 +334,255 @@ ul,ol{list-style:none}
           <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
         </article>
 
+        <div class="group-head" data-series="under10">
+          <div>
+            <span class="k">Series 02</span>
+            <h3>10만 원 언더</h3>
+          </div>
+          <span class="m">7개 · 약 7.4만~9.9만 원</span>
+        </div>
+
+        <!-- 08 · U1 -->
+        <article class="card" id="p08" data-series="under10" data-sku="U1">
+          <div class="card-top">
+            <span class="num">08</span>
+            <span class="tag tag-scent">향·바디</span>
+          </div>
+          <p class="brand"><span class="ko">조말론런던</span> · JO MALONE LONDON</p>
+          <h3 class="title">블랙베리 앤 베이 코롱<span class="opt">30ml · 1개</span></h3>
+          <p class="copy">블랙베리와 베이 잎의 달큰한 향. ‘조말론’이라는 이름값을 10만 원 아래로 건네는 첫 향 선물이에요. 생일·감사 인사, 상사나 동료에게.</p>
+          <div class="meta">
+            <span class="price">약 92,070원</span>
+            <span class="pnote">24일 89,100~94,050원 사이</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVl1YdpIzY" target="_blank" rel="noopener noreferrer" aria-label="조말론런던 블랙베리 앤 베이 코롱 30ml — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 09 · U2 -->
+        <article class="card" id="p09" data-series="under10" data-sku="U2">
+          <div class="card-top">
+            <span class="num">09</span>
+            <span class="tag tag-scent">향·바디</span>
+          </div>
+          <p class="brand"><span class="ko">딥티크</span> · DIPTYQUE</p>
+          <h3 class="title">캔들 베이<span class="opt">190g</span></h3>
+          <p class="copy">향초 하면 딥티크. 집들이·감사 선물에서 실패 없는 베이 향이고, 상자째 예뻐서 포장 없이도 그대로 건네기 좋아요.</p>
+          <div class="meta">
+            <span class="price">약 83,500원</span>
+            <span class="pnote">11월 중순부터 83,500원 유지 · 판매자배송</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVl2LLwF76" target="_blank" rel="noopener noreferrer" aria-label="딥티크 캔들 베이 190g — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 10 · U4 -->
+        <article class="card" id="p10" data-series="under10" data-sku="U4">
+          <div class="card-top">
+            <span class="num">10</span>
+            <span class="tag tag-table">주방·테이블</span>
+          </div>
+          <p class="brand"><span class="ko">스타우브</span> · STAUB</p>
+          <h3 class="title">인덕션 원형 꼬꼬떼 냄비<span class="opt">12cm · 그레이 · 1개</span></h3>
+          <p class="copy">밥 한 공기, 계란찜, 버터 녹이기까지 — 손바닥만 한 미니 꼬꼬떼(12cm)예요. 아주 작은 사이즈이니 큰 냄비를 기대하셨다면 주의! 10만 원 아래로 스타우브를 건네요.</p>
+          <div class="meta">
+            <span class="price">약 97,600원</span>
+            <span class="pnote ok">16일째 같은 가격</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVl4KrmOOa" target="_blank" rel="noopener noreferrer" aria-label="스타우브 인덕션 원형 꼬꼬떼 냄비 12cm 그레이 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 11 · U5 -->
+        <article class="card" id="p11" data-series="under10" data-sku="U5">
+          <div class="card-top">
+            <span class="num">11</span>
+            <span class="tag tag-kitchen">주방·커피</span>
+          </div>
+          <p class="brand"><span class="ko">펠로우</span> · FELLOW</p>
+          <h3 class="title">아트모스 베큠 캐니스터<span class="opt">1.2L · 클리어 · 1개</span></h3>
+          <p class="copy">뚜껑을 돌려 진공을 거는 원두 보관통. 유리라 내용물이 그대로 보이고, 원두를 즐겨 마시는 사람에게 홈카페 선물로 좋아요.</p>
+          <div class="meta">
+            <span class="price">약 74,100원</span>
+            <span class="pnote warn">12-12 관측값 · 현재가 확인 필요</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVoIVaQoZF" target="_blank" rel="noopener noreferrer" aria-label="펠로우 아트모스 베큠 캐니스터 1.2L 클리어 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 12 · U6 -->
+        <article class="card" id="p12" data-series="under10" data-sku="U6">
+          <div class="card-top">
+            <span class="num">12</span>
+            <span class="tag tag-scent">향·바디</span>
+          </div>
+          <p class="brand"><span class="ko">메종 마르지엘라</span> · MAISON MARGIELA</p>
+          <h3 class="title">레플리카 레이지 선데이 모닝 EDT<span class="opt">30ml · 1개</span></h3>
+          <p class="copy">방금 세탁한 리넨 같은 포근한 향. 남녀 모두에게 무난해서 니치 향 입문 선물로 좋고, 30ml라 10만 원 아래로 건넬 수 있어요.</p>
+          <div class="meta">
+            <span class="price">약 98,680원</span>
+            <span class="pnote ok">12-21부터 98,680원 유지 · 정가 129,000원</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVoK3jGEhM" target="_blank" rel="noopener noreferrer" aria-label="메종마르지엘라 레플리카 레이지 선데이 모닝 EDT 30ml — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 13 · U7 -->
+        <article class="card" id="p13" data-series="under10" data-sku="U7">
+          <div class="card-top">
+            <span class="num">13</span>
+            <span class="tag tag-kitchen">주방·커피</span>
+          </div>
+          <p class="brand"><span class="ko">드롱기</span> · DE’LONGHI</p>
+          <h3 class="title">커피그라인더 KG89<span class="opt">홈카페 원두 그라인더</span></h3>
+          <p class="copy">홈카페를 시작한 사람에게 원두를 갓 갈아 쓰는 즐거움을. 브랜드 인지도가 확실해서 커피 좋아하는 친구·동료에게 부담 없는 선물이에요.</p>
+          <div class="meta">
+            <span class="price">약 92,290원</span>
+            <span class="pnote ok">24일째 같은 가격</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVpyKGHeLc" target="_blank" rel="noopener noreferrer" aria-label="드롱기 커피그라인더 KG89 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 14 · U8 -->
+        <article class="card" id="p14" data-series="under10" data-sku="U8">
+          <div class="card-top">
+            <span class="num">14</span>
+            <span class="tag tag-desk">데스크·리빙</span>
+          </div>
+          <p class="brand"><span class="ko">스노우피크</span> · SNOW PEAK</p>
+          <h3 class="title">티타늄 싱글 머그컵<span class="opt">티타늄 · 캠핑 머그</span></h3>
+          <p class="copy">가볍고 튼튼한 티타늄 머그컵. 캠핑·피크닉을 좋아하는 친구에게, 책상 위 커피컵으로도 좋아요.</p>
+          <div class="meta">
+            <span class="price">약 76,600원</span>
+            <span class="pnote ok">10일째 같은 가격</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVpzwzCXkG" target="_blank" rel="noopener noreferrer" aria-label="스노우피크 티타늄 싱글 머그컵 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <div class="group-head" data-series="pricey">
+          <div>
+            <span class="k">Series 03</span>
+            <h3>비싼 애들</h3>
+          </div>
+          <span class="m">6개 · 약 20.5만~29.7만 원</span>
+        </div>
+
+        <!-- 15 · P1 -->
+        <article class="card" id="p15" data-series="pricey" data-sku="P1">
+          <div class="card-top">
+            <span class="num">15</span>
+            <span class="tag tag-kitchen">주방·가전</span>
+          </div>
+          <p class="brand"><span class="ko">발뮤다</span> · BALMUDA</p>
+          <h3 class="title">더 토스터 K11B-WH<span class="opt">화이트 · 1개</span></h3>
+          <p class="copy">주방에 두면 그 자체로 인테리어 오브제가 되는 토스터. 신혼집·집들이 선물을 한 단계 올리고 싶을 때, ‘발뮤다’ 세 글자로 마음이 전해져요.</p>
+          <div class="meta">
+            <span class="price">약 269,000원</span>
+            <span class="pnote">268,770~290,460원 사이</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVppEWjDfE" target="_blank" rel="noopener noreferrer" aria-label="발뮤다 더 토스터 K11B-WH 화이트 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 16 · P2 -->
+        <article class="card" id="p16" data-series="pricey" data-sku="P2">
+          <div class="card-top">
+            <span class="num">16</span>
+            <span class="tag tag-desk">데스크·오디오</span>
+          </div>
+          <p class="brand"><span class="ko">마샬</span> · MARSHALL</p>
+          <h3 class="title">엠버튼3 블루투스 스피커<span class="opt">블랙 · 크림 · 세이지</span></h3>
+          <p class="copy">빈티지 앰프를 닮은 마샬의 포터블 스피커. 책상 위 오브제로도, 36시간 재생·방수로 캠핑·피크닉에서도 좋아요.</p>
+          <div class="meta">
+            <span class="price">약 221,620~233,220원</span>
+            <span class="pnote warn">색상별 가격 차이 · 변동 있음</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVprt7S4wC" target="_blank" rel="noopener noreferrer" aria-label="마샬 엠버튼3 블루투스 스피커 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 17 · P3 -->
+        <article class="card" id="p17" data-series="pricey" data-sku="P3">
+          <div class="card-top">
+            <span class="num">17</span>
+            <span class="tag tag-table">주방·테이블</span>
+          </div>
+          <p class="brand"><span class="ko">스타우브</span> · STAUB</p>
+          <h3 class="title">인덕션 원형 꼬꼬떼 냄비<span class="opt">22cm · 1개</span></h3>
+          <p class="copy">밥·찌개·스튜·빵까지 되는 스타우브 대표 사이즈 22cm. 인덕션·오븐 모두 되고, 신혼집 결혼 선물의 정석이에요.</p>
+          <div class="meta">
+            <span class="price">약 237,300원</span>
+            <span class="pnote ok">23일째 가격 변동 0</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVpsHBLF2i" target="_blank" rel="noopener noreferrer" aria-label="스타우브 인덕션 원형 꼬꼬떼 냄비 22cm — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 18 · P4 -->
+        <article class="card" id="p18" data-series="pricey" data-sku="P4">
+          <div class="card-top">
+            <span class="num">18</span>
+            <span class="tag tag-deco">홈데코</span>
+          </div>
+          <p class="brand"><span class="ko">이딸라</span> · IITTALA</p>
+          <h3 class="title">알바 알토 화병<span class="opt">쿠퍼(구리)</span></h3>
+          <p class="copy">꽃을 안 꽂아도 선반 위에서 조각품이 되는 핀란드 디자인 아이콘. 꽃을 좋아하는 집, 신혼집 선반 선물로 좋아요.</p>
+          <div class="meta">
+            <span class="price">약 207,360원</span>
+            <span class="pnote">177,410~207,360원 사이</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVptK5aMq4" target="_blank" rel="noopener noreferrer" aria-label="이딸라 알바 알토 화병 쿠퍼 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 19 · P5 -->
+        <article class="card" id="p19" data-series="pricey" data-sku="P5">
+          <div class="card-top">
+            <span class="num">19</span>
+            <span class="tag tag-kitchen">주방·커피</span>
+          </div>
+          <p class="brand"><span class="ko">펠로우</span> · FELLOW</p>
+          <h3 class="title">스태그 EKG PRO 전기주전자<span class="opt">매트 화이트 · 900ml</span></h3>
+          <p class="copy">1℃ 단위 온도 조절에 스톱워치까지 — 핸드드립을 즐기는 홈카페의 로망. 주방에 두면 예쁜 구즈넥 케틀이에요.</p>
+          <div class="meta">
+            <span class="price">약 297,500원</span>
+            <span class="pnote">3주째 297,500원 유지 · 정가 350,000원</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVpu3jWYRE" target="_blank" rel="noopener noreferrer" aria-label="펠로우 스태그 EKG PRO 전기주전자 매트 화이트 900ml — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
+        <!-- 20 · P6 -->
+        <article class="card" id="p20" data-series="pricey" data-sku="P6">
+          <div class="card-top">
+            <span class="num">20</span>
+            <span class="tag tag-scent">향·바디</span>
+          </div>
+          <p class="brand"><span class="ko">조말론런던</span> · JO MALONE LONDON</p>
+          <h3 class="title">블랙베리 앤 베이 코롱<span class="opt">100ml · 1개</span></h3>
+          <p class="copy">30ml는 맛보기, 100ml는 몇 달 쓰는 실사용 사이즈. 생일·기념일·감사 인사에 제대로 된 향수 한 병을 건네고 싶을 때.</p>
+          <div class="meta">
+            <span class="price">약 205,070원</span>
+            <span class="pnote">198,450~232,750원 사이 · 정가 245,000원</span>
+          </div>
+          <a class="cta" href="https://link.coupang.com/a/jVpvQKghwa" target="_blank" rel="noopener noreferrer" aria-label="조말론런던 블랙베리 앤 베이 코롱 100ml — 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <span class="arr" aria-hidden="true">→</span></a>
+          <p class="cta-sub"><i aria-hidden="true"></i>쿠팡 파트너스 링크 연결 완료</p>
+        </article>
+
       </div>
-      <p class="empty" id="emptyNote">이 카테고리에는 아직 선물이 없어요. ‘전체’를 눌러 일곱 가지를 모두 봐주세요.</p>
+      <p class="empty" id="emptyNote">이 시리즈에는 아직 선물이 없어요. ‘전체’를 눌러 스무 가지를 모두 봐주세요.</p>
     </section>
 
     <section class="guide" aria-labelledby="guideTitle">
       <p class="eyebrow">고르기 막힐 때</p>
       <h2 id="guideTitle">상황별로 한 줄.</h2>
       <dl>
-        <div><dt>집들이</dt><dd>닥스 세면 타월 4장 세트(22,000원)</dd></div>
-        <div><dt>생일·감사</dt><dd>해피프레 뭉툭 머그컵(24,800원) · 딥퍼랑스 듀오 세트(28,000원)</dd></div>
-        <div><dt>책상·신혼집</dt><dd>오아 아이브릭 스피커(22,900원) · 빌레로이앤보흐 고블렛 2p(약 2.7만 원)</dd></div>
+        <div><dt>집들이</dt><dd>닥스 세면 타월 4장 세트(22,000원) · 스타우브 꼬꼬떼 22cm(약 23.7만 원)</dd></div>
+        <div><dt>생일·감사</dt><dd>해피프레 뭉툭 머그컵(24,800원) · 조말론 블랙베리 앤 베이 30ml(약 9.2만 원)</dd></div>
+        <div><dt>홈카페</dt><dd>드롱기 커피그라인더(약 9.2만 원) · 펠로우 스태그 EKG PRO(약 29.7만 원)</dd></div>
+        <div><dt>책상·신혼집</dt><dd>오아 아이브릭 스피커(22,900원) · 마샬 엠버튼3(약 22만 원대)</dd></div>
       </dl>
     </section>
 
@@ -345,42 +598,51 @@ ul,ol{list-style:none}
 
   <footer class="foot">
     <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p class="foot-note">Instagram · Threads <strong>@newwind_cs</strong><br>5만 원 언더 일곱 가지 모두 쿠팡 파트너스 링크로 연결돼 있어요. 버튼을 누르면 해당 상품 페이지로 바로 이어집니다.</p>
+    <p class="foot-note">Instagram · Threads <strong>@newwind_cs</strong><br>스무 가지 모두 쿠팡 파트너스 링크로 연결돼 있어요. 버튼을 누르면 해당 상품 페이지로 바로 이어집니다.</p>
     <p class="foot-brand"><strong>newwind_cs</strong> · 새바람 커밍순<br>서울 감성 선물·리빙 큐레이션</p>
-    <p class="foot-copy">© 2026 newwind_cs (새바람 커밍순). 가격은 2026.12.30~31 기준이며 실제 쿠팡 가격·재고는 달라질 수 있어요.</p>
+    <p class="foot-copy">© 2026 newwind_cs (새바람 커밍순). 가격은 2026.12.30~31 기준 추적값이며 시점에 따라 변동될 수 있어요. 실제 쿠팡 가격·재고는 달라질 수 있어요.</p>
   </footer>
 
 </div>
 
 <script>
 (function () {
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-series-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group-head'));
   var status = document.getElementById('filterStatus');
   var empty = document.getElementById('emptyNote');
+  var names = { under5: '5만 원 언더', under10: '10만 원 언더', pricey: '비싼 애들' };
 
-  function apply(filter, label) {
+  function apply(series) {
     var shown = 0;
     cards.forEach(function (card) {
-      var match = (filter === 'all') || (card.getAttribute('data-cat') === filter);
+      var match = (series === 'all') || (card.getAttribute('data-series') === series);
       card.hidden = !match;
       if (match) shown += 1;
     });
-    chips.forEach(function (chip) {
-      var on = chip.getAttribute('data-filter') === filter;
-      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    groups.forEach(function (group) {
+      var g = group.getAttribute('data-series');
+      group.hidden = !(series === 'all' || g === series);
     });
-    if (filter === 'all') {
-      status.textContent = '5만 원 언더 선물, 모두 ' + shown + '개';
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-series-filter') === series ? 'true' : 'false');
+    });
+    if (series === 'all') {
+      status.textContent = '스무 가지 선물, 모두 ' + shown + '개';
     } else {
-      status.textContent = '‘' + label + '’ 선물 ' + shown + '개 보기';
+      status.textContent = '‘' + names[series] + '’ 선물 ' + shown + '개';
     }
     empty.classList.toggle('is-on', shown === 0);
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      apply(chip.getAttribute('data-filter'), chip.getAttribute('data-label'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      apply(tab.getAttribute('data-series-filter'));
+      if (tab.hasAttribute('data-scroll')) {
+        var shelf = document.getElementById('shelf');
+        if (shelf && shelf.scrollIntoView) shelf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 })();
